@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>$CHARIZARD - Flame Icon of Crypto</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Baloo 2', cursive;
+            background: radial-gradient(circle at top, #fff4d9 0%, #ffd9a1 45%, #ffb770 100%);
+            color: #2c1a12;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"%3E%3Ctext x="10" y="60" font-size="36" opacity="0.18"%3E%F0%9F%94%A5%3C/text%3E%3C/svg%3E');
+            opacity: 0.5;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .layout-shell {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px 120px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .nav-pill {
+            background: #fff;
+            border: 5px solid #1f0d04;
+            border-radius: 999px;
+            padding: 16px 36px;
+            display: inline-flex;
+            align-items: center;
+            gap: 40px;
+            font-size: 1.15rem;
+            box-shadow: 0 14px 0 #1f0d04;
+            position: sticky;
+            top: 20px;
+        }
+
+        .nav-pill a {
+            text-decoration: none;
+            color: #1f0d04;
+            font-weight: 700;
+            transition: color 0.2s;
+        }
+
+        .nav-pill a:hover {
+            color: #ff6a00;
+        }
+
+        .hero {
+            margin-top: 40px;
+            background: rgba(255, 255, 255, 0.92);
+            border: 6px solid #1f0d04;
+            border-radius: 60px;
+            padding: 60px;
+            box-shadow: 0 18px 0 #1f0d04;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 20px;
+            border-radius: 50px;
+            border: 3px dashed rgba(255, 106, 0, 0.3);
+            pointer-events: none;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 24px;
+            border-radius: 999px;
+            background: #1f0d04;
+            color: #fff;
+            font-size: 1rem;
+            margin-bottom: 18px;
+        }
+
+        .hero-title {
+            font-size: clamp(2.8rem, 5vw, 4.5rem);
+            color: #f15c07;
+            text-shadow: 4px 6px 0 #1f0d04;
+            letter-spacing: 3px;
+        }
+
+        .hero-subtitle {
+            display: inline-block;
+            margin-top: 16px;
+            padding: 12px 28px;
+            background: #fff6ea;
+            border: 4px solid #1f0d04;
+            border-radius: 999px;
+            font-size: 1.25rem;
+            box-shadow: 0 6px 0 #1f0d04;
+        }
+
+        .charizard-frame {
+            justify-self: center;
+            background: linear-gradient(145deg, #ffb347 0%, #ffcc33 60%, #fff1c1 100%);
+            border: 5px solid #1f0d04;
+            border-radius: 40px;
+            padding: 10px;
+            box-shadow: 0 10px 0 #1f0d04;
+            position: relative;
+        }
+
+        .charizard-frame::before,
+        .charizard-frame::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23ff6a00" opacity="0.25"%3E%3Cpath d="M13 3l-1.868 5.606H5l4.934 3.584L8.868 18L13 14.664L17.132 18l-1.066-5.81L21 8.606h-6.132z"/%3E%3C/svg%3E') center / contain no-repeat;
+            opacity: 0.5;
+        }
+
+        .charizard-frame::before {
+            top: -20px;
+            left: -20px;
+        }
+
+        .charizard-frame::after {
+            bottom: -20px;
+            right: -20px;
+        }
+
+        .charizard-image {
+            width: min(380px, 80vw);
+            height: auto;
+            display: block;
+            filter: drop-shadow(0 18px 0 rgba(31, 13, 4, 0.4));
+        }
+
+        .contract-card {
+            margin: 50px auto 0;
+            max-width: 640px;
+            background: #fff;
+            border: 5px solid #1f0d04;
+            border-radius: 30px;
+            padding: 22px 28px;
+            box-shadow: 0 10px 0 #1f0d04;
+            text-align: center;
+        }
+
+        .contract-card label {
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            color: #ff6a00;
+        }
+
+        .contract-value {
+            margin-top: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            word-break: break-all;
+        }
+
+        .cta-bar {
+            margin-top: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 30px;
+            border-radius: 15px;
+            border: 4px solid #1f0d04;
+            text-decoration: none;
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 700;
+            box-shadow: 0 8px 0 #1f0d04;
+            transition: transform 0.1s, box-shadow 0.1s;
+        }
+
+        .cta-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 4px 0 #1f0d04;
+        }
+
+        .cta-btn.twitter {
+            background: #000;
+        }
+
+        .cta-btn.buy {
+            background: #ffcc33;
+            color: #1f0d04;
+        }
+
+        .about-card {
+            margin-top: 80px;
+            background: #fff;
+            border: 6px solid #1f0d04;
+            border-radius: 50px;
+            padding: 50px 60px;
+            box-shadow: 0 16px 0 #1f0d04;
+            position: relative;
+        }
+
+        .about-card h2 {
+            font-size: clamp(2.2rem, 4vw, 3rem);
+            color: #f15c07;
+            text-shadow: 3px 4px 0 #1f0d04;
+            margin-bottom: 24px;
+        }
+
+        .about-card p {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: #2c1a12;
+            margin-bottom: 18px;
+        }
+
+        .embers canvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            mix-blend-mode: screen;
+        }
+
+        @media (max-width: 640px) {
+            .hero {
+                padding: 40px 28px;
+            }
+
+            .about-card {
+                padding: 40px 28px;
+            }
+
+            .nav-pill {
+                gap: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="layout-shell">
+        <div class="nav-pill">
+            <span style="font-weight:700; color:#ff6a00;">$CHARIZARD</span>
+            <a href="#about">About</a>
+            <a href="#community">Community</a>
+        </div>
+
+        <section class="hero" id="top">
+            <div class="hero-grid">
+                <div>
+                    <div class="hero-eyebrow">🔥 Flame Certified</div>
+                    <h1 class="hero-title">$CHARIZARD</h1>
+                    <div class="hero-subtitle">The Flame Icon of Crypto</div>
+                    <div class="cta-bar" style="margin-top: 32px;">
+                        <a class="cta-btn twitter" href="https://x.com/i/communities/1995247455214993753" target="_blank">
+                            <span>𝕏</span>
+                            <span>X Community</span>
+                        </a>
+                        <a class="cta-btn buy" href="https://x.com/i/communities/1995247455214993753" target="_blank">
+                            <span>🔥</span>
+                            <span>Official X Page</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="charizard-frame">
+                    <img src="charizard.png" alt="Charizard" class="charizard-image">
+                </div>
+            </div>
+
+            <div class="contract-card" id="contract">
+                <label>CONTRACT ADDRESS</label>
+                <div class="contract-value">COMING SOON</div>
+            </div>
+        </section>
+
+        <section class="about-card" id="about">
+            <h2>Who is Charizard?</h2>
+            <p>
+                <strong>$CHARIZARD</strong> is the on-chain embodiment of the most legendary Fire/Flying icon ever created. 
+                Forged in volcano heat and raised alongside champion trainers, this dragon refuses to be boxed up, 
+                choosing instead to soar over every chart it touches.
+            </p>
+            <p>
+                Every wing beat stirs a new rally. Every burst of flame torches paper hands. 
+                The $CHARIZARD community fights shoulder to shoulder, breathing fire across timelines, raids, 
+                and every pump arena you can imagine.
+            </p>
+            <p>
+                Holders aren’t here for cute sparks—they’re here for full-on blaze. 
+                <strong>Stay in the burn zone, or get left in the ashes.</strong>
+            </p>
+        </section>
+
+        <section class="hero" id="community" style="margin-top:60px;">
+            <div class="hero-grid">
+                <div>
+                    <div class="hero-eyebrow">🔥 Community Heat</div>
+                    <h2 class="hero-title" style="font-size:3rem;">Join the Fireflight</h2>
+                    <p style="font-size:1.2rem; line-height:1.8; margin-top:12px;">
+                        The $CHARIZARD legion is live 24/7, summoning new flames, 
+                        coordinating raids, and keeping the embers stoked on every feed.
+                    </p>
+                    <div class="cta-bar" style="margin-top:32px;">
+                        <a class="cta-btn twitter" href="https://x.com/i/communities/1995247455214993753" target="_blank">
+                            <span>⚔️</span>
+                            <span>Join the Raid</span>
+                        </a>
+                        <a class="cta-btn buy" href="https://x.com/i/communities/1995247455214993753" target="_blank">
+                            <span>🎇</span>
+                            <span>View Highlights</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="charizard-frame" style="background:linear-gradient(145deg,#ff9a3c,#ff6a00);">
+                    <img src="charizard.png" alt="Charizard" class="charizard-image">
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Ember particles inspired by Pikachu site but fire themed
+        const emberContainer = document.createElement('canvas');
+        emberContainer.width = window.innerWidth;
+        emberContainer.height = window.innerHeight;
+        document.body.appendChild(emberContainer);
+        const ctx = emberContainer.getContext('2d');
+        const embers = [];
+
+        function spawnEmber() {
+            embers.push({
+                x: Math.random() * emberContainer.width,
+                y: emberContainer.height + 20,
+                size: Math.random() * 3 + 1,
+                speedY: Math.random() * 0.7 + 0.3,
+                alpha: Math.random() * 0.6 + 0.2
+            });
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, emberContainer.width, emberContainer.height);
+            embers.forEach((ember, index) => {
+                ctx.fillStyle = `rgba(255, 106, 0, ${ember.alpha})`;
+                ctx.beginPath();
+                ctx.arc(ember.x, ember.y, ember.size, 0, Math.PI * 2);
+                ctx.fill();
+
+                ember.y -= ember.speedY * 30;
+                ember.alpha -= 0.003;
+                if (ember.alpha <= 0) embers.splice(index, 1);
+            });
+            requestAnimationFrame(draw);
+        }
+
+        setInterval(spawnEmber, 120);
+        draw();
+
+        window.addEventListener('resize', () => {
+            emberContainer.width = window.innerWidth;
+            emberContainer.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
