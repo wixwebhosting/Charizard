@@ -280,7 +280,7 @@
 
         <section class="hero" id="top">
             <div class="hero-grid">
-                <div>
+                <div style="text-align: center;">
                     <div class="hero-eyebrow">🔥 Flame Certified</div>
                     <h1 class="hero-title">$CHARIZARD</h1>
                     <div class="hero-subtitle">The Flame Icon of Crypto</div>
@@ -289,10 +289,9 @@
                             <span>𝕏</span>
                             <span>X Community</span>
                         </a>
-                        <a class="cta-btn buy" href="https://x.com/i/communities/1995247455214993753" target="_blank">
-                            <span>🔥</span>
-                            <span>Official X Page</span>
-                        </a>
+                    </div>
+                    <div style="margin-top: 28px; display: inline-block; padding: 12px 28px; background: #fff6ea; border: 4px solid #1f0d04; border-radius: 999px; font-size: 1.15rem; font-weight: 700; color: #ff6a00; box-shadow: 0 6px 0 #1f0d04;">
+                        🔥 CA: Coming Soon
                     </div>
                 </div>
                 <div class="charizard-frame">
@@ -338,10 +337,6 @@
                             <span>⚔️</span>
                             <span>Join the Raid</span>
                         </a>
-                        <a class="cta-btn buy" href="https://x.com/i/communities/1995247455214993753" target="_blank">
-                            <span>🎇</span>
-                            <span>View Highlights</span>
-                        </a>
                     </div>
                 </div>
                 <div class="charizard-frame" style="background:linear-gradient(145deg,#ff9a3c,#ff6a00);">
@@ -364,29 +359,85 @@
             embers.push({
                 x: Math.random() * emberContainer.width,
                 y: emberContainer.height + 20,
-                size: Math.random() * 3 + 1,
-                speedY: Math.random() * 0.7 + 0.3,
-                alpha: Math.random() * 0.6 + 0.2
+                size: Math.random() * 6 + 2,
+                speedY: Math.random() * 1.2 + 0.5,
+                alpha: Math.random() * 0.8 + 0.3,
+                type: Math.random() > 0.5 ? 'fire' : 'spark'
             });
         }
 
         function draw() {
             ctx.clearRect(0, 0, emberContainer.width, emberContainer.height);
             embers.forEach((ember, index) => {
-                ctx.fillStyle = `rgba(255, 106, 0, ${ember.alpha})`;
+                if (ember.type === 'fire') {
+                    ctx.fillStyle = `rgba(255, 106, 0, ${ember.alpha})`;
+                } else {
+                    ctx.fillStyle = `rgba(255, 200, 0, ${ember.alpha})`;
+                }
                 ctx.beginPath();
                 ctx.arc(ember.x, ember.y, ember.size, 0, Math.PI * 2);
                 ctx.fill();
 
+                // Add glow
+                ctx.shadowBlur = 20;
+                ctx.shadowColor = ember.type === 'fire' ? 'rgba(255, 69, 0, 0.8)' : 'rgba(255, 200, 0, 0.8)';
+
                 ember.y -= ember.speedY * 30;
-                ember.alpha -= 0.003;
+                ember.alpha -= 0.004;
                 if (ember.alpha <= 0) embers.splice(index, 1);
             });
+            ctx.shadowBlur = 0;
             requestAnimationFrame(draw);
         }
 
-        setInterval(spawnEmber, 120);
+        setInterval(spawnEmber, 60);
         draw();
+
+        // Add floating fire emojis
+        function createFireFloat() {
+            const fireEmojis = ['🔥', '💥', '✨', '🌟'];
+            const fire = document.createElement('div');
+            fire.innerHTML = fireEmojis[Math.floor(Math.random() * fireEmojis.length)];
+            fire.style.position = 'fixed';
+            fire.style.fontSize = Math.random() * 3 + 2 + 'rem';
+            fire.style.left = Math.random() * 100 + 'vw';
+            fire.style.bottom = '-50px';
+            fire.style.opacity = '0.6';
+            fire.style.pointerEvents = 'none';
+            fire.style.zIndex = '3';
+            fire.style.transition = 'all 5s ease-out';
+            document.body.appendChild(fire);
+
+            setTimeout(() => {
+                fire.style.bottom = '110vh';
+                fire.style.opacity = '0';
+            }, 100);
+
+            setTimeout(() => {
+                fire.remove();
+            }, 5100);
+        }
+
+        setInterval(createFireFloat, 400);
+
+        // Intense screen pulse
+        function fireFlash() {
+            const flash = document.createElement('div');
+            flash.style.position = 'fixed';
+            flash.style.inset = '0';
+            flash.style.background = 'radial-gradient(circle, rgba(255,69,0,0.4) 0%, transparent 60%)';
+            flash.style.pointerEvents = 'none';
+            flash.style.zIndex = '999';
+            flash.style.opacity = '0';
+            flash.style.transition = 'opacity 0.3s';
+            document.body.appendChild(flash);
+
+            setTimeout(() => flash.style.opacity = '1', 10);
+            setTimeout(() => flash.style.opacity = '0', 300);
+            setTimeout(() => flash.remove(), 600);
+        }
+
+        setInterval(fireFlash, 2000);
 
         window.addEventListener('resize', () => {
             emberContainer.width = window.innerWidth;
